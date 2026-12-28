@@ -1,5 +1,8 @@
 package dsa.t01_arrays_hashing;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /*
  * [easy] Does any number appear more than once?
  *
@@ -13,6 +16,12 @@ public class ContainsDuplicate {
     // Given ___, I need to find ___, so I will ___.
 
     public static boolean containsDuplicate(int[] numbers) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        Map<Integer, Integer> count = new HashMap<>();
+        for (int number : numbers) {
+            count.merge(number, 1, Integer::sum);
+        }
+
+        return count.values().stream().anyMatch(c -> c > 1);
     }
 }
