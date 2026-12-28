@@ -14,6 +14,11 @@ public class P04ReverseInPlace {
     // Given ___, I need to find ___, so I will ___.
 
     public static void reverseInPlace(int[] numbers) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        for (int i = 0; i < numbers.length/2; i++) {
+            int temp = numbers[i];
+            numbers[i] = numbers[numbers.length - i - 1];
+            numbers[numbers.length - i - 1] = temp;
+        }
     }
 }

@@ -13,6 +13,16 @@ public class P05MoveZerosToEnd {
     // Given ___, I need to find ___, so I will ___.
 
     public static void moveZerosToEnd(int[] numbers) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        int lastElementIndex = numbers.length - 1;
+        for (int i = 0; i <= lastElementIndex; i++) {
+            if(numbers[i] == 0) {
+                for(int j = i; j < lastElementIndex; j++) {
+                    numbers[j] = numbers[j + 1];
+                }
+                numbers[lastElementIndex] = 0;
+                lastElementIndex--;
+            }
+        }
     }
 }

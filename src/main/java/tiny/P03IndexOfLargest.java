@@ -16,6 +16,16 @@ public class P03IndexOfLargest {
     // Given ___, I need to find ___, so I will ___.
 
     public static int indexOfLargest(int[] numbers) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        int biggestNumber = Integer.MIN_VALUE;
+        int result = -1;
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] > biggestNumber) {
+                biggestNumber = numbers[i];
+                result = i;
+            }
+        }
+
+        return result;
     }
 }
