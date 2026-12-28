@@ -13,31 +13,6 @@ import java.util.*;
  */
 public class GroupAnagrams {
 
-    // Given ___, I need to find ___, so I will ___.
-    private static boolean anagrams(String word1, String word2) {
-
-        if (word1.length() != word2.length()) {
-
-            return false;
-        }
-
-        int CHARACTER_RANGE = 256;
-        int[] count = new int[CHARACTER_RANGE];
-        for (int i = 0; i < word1.length(); i++) {
-            count[word1.charAt(i)]++;
-            count[word2.charAt(i)]--;
-        }
-
-        for (int j : count) {
-            if (j != 0) {
-
-                return false;
-            }
-        }
-
-        return true;
-    }
-
     public static List<List<String>> groupAnagrams(List<String> words) {
 
         Map<String, List<String>> anagramGroups = new HashMap<>();

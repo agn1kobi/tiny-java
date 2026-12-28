@@ -29,6 +29,11 @@ class LongestCommonPrefixTest {
     }
 
     @Test
+    void shorterWordIsThePrefixOfTheFirst() {
+        assertEquals("flow", longestCommonPrefix(List.of("flower", "flow")));
+    }
+
+    @Test
     void containsAnEmptyWord() {
         assertEquals("", longestCommonPrefix(List.of("abc", "")));
     }

@@ -13,6 +13,26 @@ public class ValidAnagram {
     // Given ___, I need to find ___, so I will ___.
 
     public static boolean isAnagram(String first, String second) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        if (first.length() != second.length()) {
+
+            return false;
+        }
+
+        int CHARACTER_RANGE = 256;
+        int[] count = new int[CHARACTER_RANGE];
+        for (int i = 0; i < first.length(); i++) {
+            count[first.charAt(i)]++;
+            count[second.charAt(i)]--;
+        }
+
+        for (int j : count) {
+            if (j != 0) {
+
+                return false;
+            }
+        }
+
+        return true;
     }
 }

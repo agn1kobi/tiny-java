@@ -15,6 +15,23 @@ public class LongestCommonPrefix {
     // Given ___, I need to find ___, so I will ___.
 
     public static String longestCommonPrefix(List<String> words) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+
+        char[] initWord = words.get(0).toCharArray();
+        int until = initWord.length;
+        for (String s : words) {
+            char[] word = s.toCharArray();
+            if (word.length < until) {
+                until = word.length;
+            }
+
+            for (int j = 0; j < until; j++) {
+                if (initWord[j] != word[j]) {
+                    until = j;
+                }
+            }
+        }
+
+        return String.valueOf(initWord).substring(0, until);
     }
 }
