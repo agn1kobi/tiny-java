@@ -20,6 +20,11 @@ public class LongestCommonPrefix {
         char[] initWord = words.get(0).toCharArray();
         int until = initWord.length;
         for (String s : words) {
+            if (until == 0) {
+
+                return "";
+            }
+
             char[] word = s.toCharArray();
             if (word.length < until) {
                 until = word.length;
