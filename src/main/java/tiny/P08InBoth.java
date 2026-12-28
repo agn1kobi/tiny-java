@@ -17,7 +17,7 @@ public class P08InBoth {
 
     public static Set<String> inBoth(Set<String> first, Set<String> second) {
 
-        Set<String> result = new HashSet<>(Set.copyOf(first));
+        Set<String> result = new HashSet<>(first);
         result.retainAll(second);
 
         return result;

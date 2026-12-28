@@ -29,11 +29,6 @@ public class P10BuildIndex {
             String url = page.getKey();
             Set<String> tokenizedText = new HashSet<>(P06SplitWords.splitWords(text));
             for (String token : tokenizedText) {
-                if (token.isBlank()) {
-
-                    break;
-                }
-
                 index.computeIfAbsent(token, k -> new HashSet<>()).add(url);
             }
         }

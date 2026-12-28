@@ -17,8 +17,8 @@ public class P03IndexOfLargest {
 
     public static int indexOfLargest(int[] numbers) {
 
-        int biggestNumber = Integer.MIN_VALUE;
-        int result = -1;
+        int biggestNumber = numbers[0];
+        int result = 0;
         for (int i = 0; i < numbers.length; i++) {
             if (numbers[i] > biggestNumber) {
                 biggestNumber = numbers[i];

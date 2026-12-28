@@ -20,7 +20,7 @@ public class P02CountWord {
         String[] words = text.toLowerCase(Locale.ROOT).split(" +");
         int result = 0;
         for(String compareWord: words) {
-            if(compareWord.toLowerCase(Locale.ROOT).equals(word.toLowerCase(Locale.ROOT))) {
+            if(compareWord.equals(word.toLowerCase(Locale.ROOT))) {
                 result++;
             }
         }
