@@ -1,7 +1,7 @@
 package dsa.t01_arrays_hashing;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 
 /*
  * [easy] Does any number appear more than once?
@@ -17,11 +17,14 @@ public class ContainsDuplicate {
 
     public static boolean containsDuplicate(int[] numbers) {
 
-        Map<Integer, Integer> count = new HashMap<>();
+        Set<Integer> integerSet = new HashSet<>();
         for (int number : numbers) {
-            count.merge(number, 1, Integer::sum);
+            if (!integerSet.add(number)) {
+
+                return true;
+            }
         }
 
-        return count.values().stream().anyMatch(c -> c > 1);
+        return false;
     }
 }

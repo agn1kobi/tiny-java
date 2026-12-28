@@ -14,16 +14,16 @@ public class P05MoveZerosToEnd {
 
     public static void moveZerosToEnd(int[] numbers) {
 
-        int lastElementIndex = numbers.length - 1;
-        for (int i = 0; i <= lastElementIndex; i++) {
-            if(numbers[i] == 0) {
-                for(int j = i; j < lastElementIndex; j++) {
-                    numbers[j] = numbers[j + 1];
-                }
-                i--;
-                numbers[lastElementIndex] = 0;
-                lastElementIndex--;
+        int write = 0;
+        for (int read = 0; read < numbers.length; read++) {
+            if (numbers[read] != 0) {
+                numbers[write] = numbers[read];
+                write++;
             }
+        }
+
+        for (int i = write; i < numbers.length; i++) {
+            numbers[i] = 0;
         }
     }
 }

@@ -1,8 +1,6 @@
 package dsa.t01_arrays_hashing;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 /*
  * [medium] Group the words that are made of the same letters.
@@ -42,34 +40,13 @@ public class GroupAnagrams {
 
     public static List<List<String>> groupAnagrams(List<String> words) {
 
-        List<List<String>> result = new ArrayList<>();
+        Map<String, List<String>> anagramGroups = new HashMap<>();
         for (String word : words) {
-            if (result.isEmpty()) {
-                result.add(new ArrayList<>(Collections.singleton(word)));
-
-                continue;
-            }
-
-            boolean added = false;
-            for (List<String> groups : result) {
-                if (groups.isEmpty()) {
-
-                    continue;
-                }
-
-                if (anagrams(groups.get(0), word)) {
-                    groups.add(word);
-                    added = true;
-
-                    break;
-                }
-            }
-
-            if (!added) {
-                result.add(new ArrayList<>(Collections.singleton(word)));
-            }
+            char[] sortedKey = word.toCharArray();
+            Arrays.sort(sortedKey);
+            anagramGroups.computeIfAbsent(Arrays.toString(sortedKey), k -> new ArrayList<>()).add(word);
         }
 
-        return result;
+        return anagramGroups.values().stream().toList();
     }
 }
