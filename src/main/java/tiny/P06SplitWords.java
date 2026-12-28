@@ -1,6 +1,9 @@
 package tiny;
 
+import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
+import java.util.stream.Collectors;
 
 /*
  * Problem 6. Split messy text into clean words.
@@ -18,6 +21,12 @@ public class P06SplitWords {
     // Given ___, I need to find ___, so I will ___.
 
     public static List<String> splitWords(String text) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        if(text == null || text.isBlank()) {
+
+            return List.of();
+        }
+
+        return Arrays.stream(text.toLowerCase(Locale.ROOT).split("[ .,]+")).toList().stream().filter(s -> !s.isBlank()).toList();
     }
 }

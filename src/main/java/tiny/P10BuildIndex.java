@@ -1,5 +1,7 @@
 package tiny;
 
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -20,6 +22,22 @@ public class P10BuildIndex {
     // Given ___, I need to find ___, so I will ___.
 
     public static Map<String, Set<String>> buildIndex(Map<String, String> pages) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        Map<String, Set<String>> index = new HashMap<>();
+        for (var page : pages.entrySet()) {
+            String text = page.getValue();
+            String url = page.getKey();
+            Set<String> tokenizedText = new HashSet<>(P06SplitWords.splitWords(text));
+            for (String token : tokenizedText) {
+                if (token.isBlank()) {
+
+                    break;
+                }
+
+                index.computeIfAbsent(token, k -> new HashSet<>()).add(url);
+            }
+        }
+
+        return index;
     }
 }

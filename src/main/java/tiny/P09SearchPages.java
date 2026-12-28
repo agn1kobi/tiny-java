@@ -1,5 +1,6 @@
 package tiny;
 
+import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -24,6 +25,23 @@ public class P09SearchPages {
     // Given ___, I need to find ___, so I will ___.
 
     public static Set<String> searchPages(Map<String, String> pages, String query) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        Set<String> results = new HashSet<>();
+        for (var page : pages.entrySet()) {
+            String text = page.getValue();
+            String url = page.getKey();
+            Set<String> tokenizedText = new HashSet<>(P06SplitWords.splitWords(text));
+            Set<String> tokenizedQuery = new HashSet<>(P06SplitWords.splitWords(query));
+            if (tokenizedQuery.isEmpty()) {
+
+                break;
+            }
+
+            if (tokenizedText.containsAll(tokenizedQuery)) {
+                results.add(url);
+            }
+        }
+
+        return results;
     }
 }

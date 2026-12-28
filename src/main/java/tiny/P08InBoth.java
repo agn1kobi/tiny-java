@@ -1,5 +1,6 @@
 package tiny;
 
+import java.util.HashSet;
 import java.util.Set;
 
 /*
@@ -15,6 +16,10 @@ public class P08InBoth {
     // Given ___, I need to find ___, so I will ___.
 
     public static Set<String> inBoth(Set<String> first, Set<String> second) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        Set<String> result = new HashSet<>(Set.copyOf(first));
+        result.retainAll(second);
+
+        return result;
     }
 }

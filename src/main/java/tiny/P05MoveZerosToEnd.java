@@ -20,6 +20,7 @@ public class P05MoveZerosToEnd {
                 for(int j = i; j < lastElementIndex; j++) {
                     numbers[j] = numbers[j + 1];
                 }
+                i--;
                 numbers[lastElementIndex] = 0;
                 lastElementIndex--;
             }

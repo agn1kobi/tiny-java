@@ -1,5 +1,6 @@
 package tiny;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -17,6 +18,12 @@ public class P07WordCounts {
     // Given ___, I need to find ___, so I will ___.
 
     public static Map<String, Integer> wordCounts(List<String> words) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        Map<String, Integer> results = new HashMap<>();
+        for(String word: words) {
+            results.merge(word, 1, Integer::sum);
+        }
+
+        return results;
     }
 }
