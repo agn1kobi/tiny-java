@@ -1,5 +1,8 @@
 package dsa.t01_arrays_hashing;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /*
  * [easy] Find two numbers that add up to the target.
  *
@@ -16,6 +19,18 @@ public class TwoSum {
     // Given ___, I need to find ___, so I will ___.
 
     public static int[] twoSum(int[] numbers, int target) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        HashMap<Integer, Integer> valueToIndex = new HashMap<>();
+        for (int i = 0; i < numbers.length; i++) {
+            int match = target - numbers[i];
+            if (valueToIndex.get(match) != null) {
+
+                return new int[]{valueToIndex.get(match), i};
+            }
+
+            valueToIndex.putIfAbsent(numbers[i], i);
+        }
+
+        return new int[]{0, 0};
     }
 }
