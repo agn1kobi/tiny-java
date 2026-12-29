@@ -16,6 +16,22 @@ public class RemoveNthFromEnd {
     // Given ___, I need to find ___, so I will ___.
 
     public static ListNode removeNthFromEnd(ListNode head, int n) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        ListNode dummy = new ListNode(0);
+        dummy.next = head;
+        ListNode invalid = dummy;
+        ListNode cur = dummy;
+        for (int i = 0; i < n; i++) {
+            cur = cur.next;
+        }
+
+        while (cur.next != null) {
+            cur = cur.next;
+            invalid = invalid.next;
+        }
+
+        invalid.next = invalid.next.next;
+
+        return dummy.next;
     }
 }
