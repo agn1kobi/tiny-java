@@ -49,4 +49,13 @@ class QueueWithTwoStacksTest {
         queue.remove();
         assertTrue(queue.isEmpty());
     }
+
+    @Test
+    void notEmptyWhileNumbersAreWaitingToComeOut() {
+        QueueWithTwoStacks queue = new QueueWithTwoStacks();
+        queue.add(1);
+        queue.add(2);
+        queue.remove();
+        assertFalse(queue.isEmpty());
+    }
 }

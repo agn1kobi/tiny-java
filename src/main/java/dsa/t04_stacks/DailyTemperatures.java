@@ -1,5 +1,7 @@
 package dsa.t04_stacks;
 
+import java.util.ArrayDeque;
+
 /*
  * [medium] How many days until it gets warmer?
  *
@@ -15,6 +17,17 @@ public class DailyTemperatures {
     // Given ___, I need to find ___, so I will ___.
 
     public static int[] daysUntilWarmer(int[] temperatures) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        int[] answer = new int[temperatures.length];
+        ArrayDeque<Integer> tempStack = new ArrayDeque<>();
+        for (int i = 0; i < temperatures.length; i++) {
+            while (!tempStack.isEmpty() && temperatures[tempStack.peek()] < temperatures[i]) {
+                answer[tempStack.peek()] = i - tempStack.pop();
+            }
+
+            tempStack.push(i);
+        }
+
+        return answer;
     }
 }

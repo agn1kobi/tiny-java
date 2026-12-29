@@ -44,6 +44,16 @@ class ValidParenthesesTest {
     }
 
     @Test
+    void extraCloser() {
+        assertFalse(isValid("())"));
+    }
+
+    @Test
+    void wrongCloserInside() {
+        assertFalse(isValid("(])"));
+    }
+
+    @Test
     void emptyText() {
         assertTrue(isValid(""));
     }

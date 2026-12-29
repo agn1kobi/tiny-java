@@ -1,5 +1,9 @@
 package dsa.t04_stacks;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.NoSuchElementException;
+
 /*
  * [easy] Build a queue using only two stacks.
  *
@@ -12,20 +16,59 @@ package dsa.t04_stacks;
 public class QueueWithTwoStacks {
 
     // Given ___, I need to keep track of ___, so I will store ___.
+    private final Deque<Integer> inStack;
+    private final Deque<Integer> outStack;
+
+    public QueueWithTwoStacks() {
+        inStack = new ArrayDeque<>();
+        outStack = new ArrayDeque<>();
+    }
 
     public void add(int number) {
-        throw new UnsupportedOperationException("Not solved yet");
+        inStack.push(number);
     }
 
     public int remove() {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        if (!outStack.isEmpty()) {
+
+            return outStack.pop();
+        }
+
+        while (!inStack.isEmpty()) {
+            outStack.push(inStack.pop());
+        }
+
+        if (outStack.isEmpty()) {
+
+            throw new NoSuchElementException("trash");
+        }
+
+        return outStack.pop();
+
     }
 
     public int peek() {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        if (!outStack.isEmpty()) {
+
+            return outStack.peek();
+        }
+
+        while (!inStack.isEmpty()) {
+            outStack.push(inStack.pop());
+        }
+
+        if (outStack.isEmpty()) {
+
+            throw new NoSuchElementException("trash");
+        }
+
+        return outStack.peek();
     }
 
     public boolean isEmpty() {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        return (inStack.isEmpty() && outStack.isEmpty());
     }
 }
