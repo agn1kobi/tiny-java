@@ -13,6 +13,16 @@ public class ReverseList {
     // Given ___, I need to find ___, so I will ___.
 
     public static ListNode reverse(ListNode head) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        ListNode cur = head;
+        ListNode prev = null;
+        while (cur != null) {
+            ListNode temp = cur.next;
+            cur.next = prev;
+            prev = cur;
+            cur = temp;
+        }
+
+        return prev;
     }
 }

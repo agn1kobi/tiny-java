@@ -12,6 +12,23 @@ public class MergeSortedLists {
     // Given ___, I need to find ___, so I will ___.
 
     public static ListNode merge(ListNode first, ListNode second) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        ListNode dummy = new ListNode(0);
+        ListNode tail = dummy;
+        while (first != null && second != null) {
+            if (first.value < second.value) {
+                tail.next = first;
+                first = first.next;
+            } else {
+                tail.next = second;
+                second = second.next;
+            }
+
+            tail = tail.next;
+        }
+
+        tail.next = first != null ? first : second;
+
+        return dummy.next;
     }
 }
