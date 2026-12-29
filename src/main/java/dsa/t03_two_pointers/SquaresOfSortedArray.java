@@ -15,6 +15,23 @@ public class SquaresOfSortedArray {
     // Given ___, I need to find ___, so I will ___.
 
     public static int[] sortedSquares(int[] numbers) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        int[] result = new int[numbers.length];
+        int index = numbers.length - 1;
+        int left = 0;
+        int right = numbers.length - 1;
+        while (left <= right) {
+            int a = numbers[left] * numbers[left];
+            int b = numbers[right] * numbers[right];
+            if (a > b) {
+                left++;
+            } else {
+                right--;
+            }
+
+            result[index--] = Math.max(a, b);
+        }
+
+        return result;
     }
 }

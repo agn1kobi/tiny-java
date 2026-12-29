@@ -16,7 +16,26 @@ public class ContainerWithMostWater {
 
     // Given ___, I need to find ___, so I will ___.
 
+    private static int area(int height, int distance) {
+        return height * distance;
+    }
+
     public static int maxWater(int[] heights) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        int maxArea = 0;
+        int left = 0;
+        int right = heights.length - 1;
+        while (left < right) {
+            int area = area(Math.min(heights[left], heights[right]), right - left);
+            if (heights[left] > heights[right]) {
+                right--;
+            } else {
+                left++;
+            }
+
+            maxArea = Math.max(maxArea, area);
+        }
+
+        return maxArea;
     }
 }

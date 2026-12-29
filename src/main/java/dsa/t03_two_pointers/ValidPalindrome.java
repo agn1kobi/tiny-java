@@ -1,5 +1,7 @@
 package dsa.t03_two_pointers;
 
+import java.util.Locale;
+
 /*
  * [easy] Does the text read the same in both directions?
  *
@@ -13,6 +15,27 @@ public class ValidPalindrome {
     // Given ___, I need to find ___, so I will ___.
 
     public static boolean isPalindrome(String text) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        int left = 0;
+        int right = text.length() - 1;
+        while (left < right) {
+            while (left < right && !Character.isLetterOrDigit(text.charAt(left))) {
+                left++;
+            }
+
+            while (left < right && !Character.isLetterOrDigit(text.charAt(right))) {
+                right--;
+            }
+
+            if (Character.toLowerCase(text.charAt(left)) != Character.toLowerCase(text.charAt(right))) {
+
+                return false;
+            }
+
+            left++;
+            right--;
+        }
+
+        return true;
     }
 }
