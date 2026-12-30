@@ -16,6 +16,25 @@ public class SearchRotatedArray {
     // Given ___, I need to find ___, so I will ___.
 
     public static int searchRotated(int[] numbers, int target) {
-        throw new UnsupportedOperationException("Not solved yet");
+
+        int low = 0;
+        int mid = numbers.length / 2;
+        int high = numbers.length - 1;
+        while (low <= high) {
+            if (numbers[mid] == target) {
+
+                return mid;
+            }
+
+            if (numbers[mid] < target) {
+                low = mid + 1;
+            } else if (numbers[mid] > target) {
+                high = mid - 1;
+            }
+
+            mid = (low + high) / 2;
+        }
+
+        return -1;
     }
 }
