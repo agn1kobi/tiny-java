@@ -26,10 +26,18 @@ public class SearchRotatedArray {
                 return mid;
             }
 
-            if (numbers[mid] < target) {
-                low = mid + 1;
-            } else if (numbers[mid] > target) {
-                high = mid - 1;
+            if (numbers[mid] >= numbers[low]) {
+                if (target >= numbers[low] && target < numbers[mid]) {
+                    high = mid - 1;
+                } else {
+                    low = mid + 1;
+                }
+            } else {
+                if (target > numbers[mid] && target <= numbers[high]) {
+                    low = mid + 1;
+                } else {
+                    high = mid - 1;
+                }
             }
 
             mid = (low + high) / 2;
